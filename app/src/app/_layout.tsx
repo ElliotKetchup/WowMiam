@@ -5,6 +5,7 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { UpdateBanner } from '@/components/update-banner';
 import { initCloud } from '@/lib/cloud';
@@ -30,7 +31,7 @@ export default function RootLayout() {
   if (!loaded) return null;
 
   return (
-    <>
+    <GestureHandlerRootView style={{ flex: 1 }}>
       <StatusBar style="dark" />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: C.paper }, animation: 'slide_from_right' }}>
         <Stack.Screen name="index" />
@@ -44,6 +45,6 @@ export default function RootLayout() {
         <Stack.Screen name="corbeille" />
       </Stack>
       <UpdateBanner />
-    </>
+    </GestureHandlerRootView>
   );
 }

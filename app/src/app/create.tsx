@@ -3,11 +3,12 @@ import * as Haptics from 'expo-haptics';
 import * as ImagePicker from 'expo-image-picker';
 import { router, useLocalSearchParams } from 'expo-router';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
-import Animated, { FadeIn, useAnimatedStyle, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
+import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import Animated, { FadeIn, useAnimatedRef, useAnimatedStyle, useScrollViewOffset, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Brut, BrutBox, Chip, Display, Icon, type IconName, stampIn, tap, Txt } from '@/components/ui';
+import { StepList } from '@/components/step-list';
 import { Sticker } from '@/components/sticker';
 import { useAccount } from '@/lib/account';
 import { canCook } from '@/lib/books';
@@ -67,9 +68,12 @@ export default function EditorScreen() {
   const [time, setTime] = useState(String(existing?.time ?? 20));
   const [ings, setIngs] = useState<string[]>(() => (existing?.ingredients.length ? existing.ingredients.map(ingredientLine) : ['']));
   const [steps, setSteps] = useState<string[]>(() => (existing?.steps.length ? existing.steps.map(([t]) => t) : ['']));
+  const [serves, setServes] = useState(existing?.serves ?? 2);
+  const [dragging, setDragging] = useState(false);
   const [error, setError] = useState(false);
   const [saved, setSaved] = useState(false);
-  const scroll = useRef<ScrollView>(null);
+  const scroll = useAnimatedRef<Animated.ScrollView>();
+  const scrollY = useScrollViewOffset(scroll);
   const shakeX = useSharedValue(0);
   const shake = useAnimatedStyle(() => ({ transform: [{ translateX: shakeX.value }] }));
 
@@ -134,7 +138,7 @@ export default function EditorScreen() {
       diets: picked.diet,
       tools: picked.tool,
       time: Math.max(1, Number.parseInt(time, 10) || 20),
-      serves: existing?.serves ?? 2,
+      serves,
       addedAt: existing?.addedAt ?? Date.now(),
       // Credit goes to whoever first put it in the book.
       byUid: existing ? existing.byUid : account?.uid,
@@ -194,7 +198,7 @@ export default function EditorScreen() {
         </Brut>
       </View>
 
-      <ScrollView ref={scroll} style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 32 }} keyboardShouldPersistTaps="handled">
+      <Animated.ScrollView ref={scroll} style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 32 }} keyboardShouldPersistTaps="handled" scrollEnabled={!dragging}>
         <BrutBox color={C.teal} radius={22} style={styles.photo}>
           {photo || existing?.sticker ? (
             <>
@@ -302,15 +306,36 @@ export default function EditorScreen() {
         </Prop>
 
         <View style={styles.section}>
-          <Display size={22}>Ingrédients</Display>
-          <Txt size={13} color={C.muted} style={{ marginTop: 4 }}>Par exemple « 200 g lentilles corail ». Entrée pour passer au suivant.</Txt>
+          <View style={styles.ingHead}>
+            <Display size={22}>Ingrédients</Display>
+            <View style={styles.servesRow}>
+              <Txt font="semi" size={14} color={C.muted}>pour</Txt>
+              <BrutBox radius={12} offset={3} style={styles.stepper}>
+                <Pressable onPress={() => { tap(); setServes((n) => Math.max(1, n - 1)); }} style={styles.stepBtn} accessibilityLabel="Une personne de moins">
+                  <Icon name="remove" />
+                </Pressable>
+                <View style={styles.stepVal}>
+                  <Txt font="bold" size={14} style={{ fontVariant: ['tabular-nums'] }}>{serves} pers.</Txt>
+                </View>
+                <Pressable onPress={() => { tap(); setServes((n) => Math.min(24, n + 1)); }} style={styles.stepBtn} accessibilityLabel="Une personne de plus">
+                  <Icon name="add" />
+                </Pressable>
+              </BrutBox>
+            </View>
+          </View>
+          <Txt size={13} color={C.muted} style={{ marginTop: 10 }}>
+            Les quantités pour {serves} personne{serves > 1 ? 's' : ''}. Par exemple « 200 g lentilles corail ». Entrée pour passer au suivant.
+          </Txt>
           <LineList lines={ings} onChange={setIngs} placeholder="Quantité et ingrédient" bullet={() => <View style={styles.dot} />} />
         </View>
 
         <View style={styles.section}>
           <Display size={22}>Étapes</Display>
-          <Txt size={13} color={C.muted} style={{ marginTop: 4 }}>Entrée pour l’étape suivante. Écris « 10 min » pour avoir un minuteur.</Txt>
-          <LineList lines={steps} onChange={setSteps} placeholder="Ce qu’il faut faire" bullet={(i) => <Display size={16} style={{ width: 22 }}>{i + 1}</Display>} multiline />
+          <Txt size={13} color={C.muted} style={{ marginTop: 4 }}>
+            Entrée pour l’étape suivante. Écris « 10 min » pour avoir un minuteur.
+            {steps.length > 1 ? <Txt size={13} font="semi"> Appui long sur une étape pour la déplacer.</Txt> : null}
+          </Txt>
+          <StepList lines={steps} onChange={setSteps} placeholder="Ce qu’il faut faire" scrollRef={scroll} scrollY={scrollY} onDragging={setDragging} />
         </View>
 
         {editing ? (
@@ -319,7 +344,7 @@ export default function EditorScreen() {
             <Txt font="semi" color={C.coral}>Mettre à la corbeille</Txt>
           </Pressable>
         ) : null}
-      </ScrollView>
+      </Animated.ScrollView>
 
       {/* In the layout flow (not floating), so it can never cover the end of the form. */}
       <View style={[styles.blocks, { paddingBottom: insets.bottom + 10 }]}>
@@ -347,15 +372,13 @@ type LineListProps = {
   onChange: (lines: string[]) => void;
   placeholder: string;
   bullet: (index: number) => ReactNode;
-  /** Long lines wrap on screen, but Enter still starts a new line item. */
-  multiline?: boolean;
 };
 
 /**
  * Notion-style list: Enter adds a new item right after the current one and moves the cursor there,
  * Enter on an empty item closes the keyboard, Backspace on an empty item removes it.
  */
-function LineList({ lines, onChange, placeholder, bullet, multiline = false }: LineListProps) {
+function LineList({ lines, onChange, placeholder, bullet }: LineListProps) {
   const refs = useRef<(TextInput | null)[]>([]);
   const focusAt = useRef<number | null>(null);
   const prevLength = useRef(lines.length);
@@ -396,7 +419,6 @@ function LineList({ lines, onChange, placeholder, bullet, multiline = false }: L
         onKeyPress={({ nativeEvent }) => { if (nativeEvent.key === 'Backspace' && v === '') removeAt(i); }}
         submitBehavior="submit"
         returnKeyType="next"
-        multiline={multiline}
         placeholder={placeholder}
         placeholderTextColor={C.muted}
         style={styles.lineInput}
@@ -424,6 +446,12 @@ const styles = StyleSheet.create({
   photo: { marginTop: 34, marginHorizontal: 16, height: 140, padding: 12, justifyContent: 'flex-end', overflow: 'visible' },
   pickBtn: { flex: 1, height: 64, alignItems: 'center', justifyContent: 'center', gap: 4 },
   badge: { position: 'absolute', left: 12, bottom: 12, height: 32, paddingHorizontal: 11, borderRadius: 10, backgroundColor: C.ink, flexDirection: 'row', alignItems: 'center', gap: 5 },
+  ingHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
+  servesRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  stepper: { flexDirection: 'row', alignItems: 'center', overflow: 'hidden' },
+  stepBtn: { width: 38, height: 36, alignItems: 'center', justifyContent: 'center' },
+  // Fixed width so − and + never move when the count goes from 9 to 10.
+  stepVal: { width: 72, height: 36, alignItems: 'center', justifyContent: 'center', borderLeftWidth: 2, borderRightWidth: 2, borderColor: C.ink },
   cutSwitch: { position: 'absolute', left: 12, bottom: 12, flexDirection: 'row', borderWidth: 2, borderColor: C.ink, borderRadius: 10, overflow: 'hidden', backgroundColor: C.tile },
   cutBtn: { height: 30, paddingHorizontal: 12, alignItems: 'center', justifyContent: 'center' },
   cutNote: { marginHorizontal: 16, marginTop: 10, flexDirection: 'row', alignItems: 'center', gap: 10 },
