@@ -78,3 +78,8 @@ export async function acceptInvite(_invite: Invite, _bring: readonly Recipe[]): 
 export async function copyRecipeToBook(_recipe: Recipe, _bookId: string): Promise<void> {
   throw new Error(NEEDS_APP);
 }
+
+/** No account on the web preview; a web build made for testing the reader (EXPO_PUBLIC_READER_TEST=1) gets a dummy token. */
+export async function idToken(): Promise<string | null> {
+  return process.env.EXPO_PUBLIC_READER_TEST === '1' ? 'web-test-token' : null;
+}

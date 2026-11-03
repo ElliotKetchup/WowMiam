@@ -9,6 +9,7 @@
 import {
   GoogleAuthProvider,
   getAuth,
+  getIdToken,
   onAuthStateChanged,
   signInWithCredential,
   signOut,
@@ -754,6 +755,12 @@ export async function signInWithGoogle(): Promise<SignInOutcome> {
     }
     throw e;
   }
+}
+
+/** A fresh Firebase ID token for calling our own Cloud Functions; null when signed out. */
+export async function idToken(): Promise<string | null> {
+  const user = getAuth().currentUser;
+  return user ? getIdToken(user) : null;
 }
 
 /** Signs out of Firebase and Google. The personal book stays on this phone; shared books leave it. */

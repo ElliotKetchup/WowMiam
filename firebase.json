@@ -1,0 +1,19 @@
+{
+  "functions": [
+    {
+      "source": "cloud/functions",
+      "codebase": "default",
+      "runtime": "python312",
+      "ignore": ["venv", "tests", "__pycache__", ".pytest_cache", ".mypy_cache", "*.local", "requirements-dev.txt", "pytest.ini", "mypy.ini"]
+    }
+  ],
+  "firestore": {
+    "rules": "app/firestore.rules"
+  },
+  "emulators": {
+    "auth": { "port": 9099 },
+    "firestore": { "port": 8089 },
+    "functions": { "port": 5001 },
+    "ui": { "enabled": false }
+  }
+}

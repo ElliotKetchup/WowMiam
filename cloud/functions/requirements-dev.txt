@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest>=8
+respx>=0.21
+mypy>=1.11
+pillow>=10  # tests/live_check.py only

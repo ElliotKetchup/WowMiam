@@ -61,3 +61,26 @@ Code: [`cloud/budget-kill-switch/`](../cloud/budget-kill-switch/) (`main.py`, `r
 If it ever fires: photos and sync stop (Storage needs billing), Firestore drops back to the free
 Spark quotas, nothing is charged further. Check the budget emails, then re-attach billing from
 Firebase → Usage and billing. Re-attach within a few days so Storage keeps the photos.
+
+## 5. Recipe reader (photo → recipe)
+
+The `recipe` Cloud Function ([`cloud/functions`](../cloud/functions)) reads recipe photos with
+Mistral (OCR, then structuring) so the Mistral key never ships in the app. It needs Blaze (step 2).
+Signed-in users only, 60 calls a day each (counted in Firestore `usage/{uid}`), 3 instances at most.
+
+From the repo root, once:
+
+```sh
+npm i -g firebase-tools
+firebase login
+firebase functions:secrets:set MISTRAL_API_KEY      # paste the key at the prompt, never in a file
+cd cloud/functions && python3.12 -m venv venv && venv/bin/pip install -r requirements.txt && cd ../..
+firebase deploy --only functions                    # add ,firestore:rules to publish app/firestore.rules too
+firebase functions:artifacts:setpolicy              # delete old build images: stays inside the free storage
+```
+
+Redeploy after any change in `cloud/functions`. Until the function is deployed, the app answers
+« La lecture de photos n’est pas encore installée sur le serveur. »
+
+Checks: `venv/bin/pip install -r requirements-dev.txt && venv/bin/pytest && venv/bin/mypy .`
+(`tests/live_check.py` calls the real Mistral API).

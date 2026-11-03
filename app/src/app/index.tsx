@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AccountButton, AccountSheet } from '@/components/account-sheet';
 import { BookCover, BookSheet, MemberAvatar, ShelfSheet, useMembers } from '@/components/books';
+import { NewRecipeSheet } from '@/components/new-recipe-sheet';
 import { FolderSheet } from '@/components/sheets';
 import { Brut, BrutBox, Chip, Display, Icon, popIn, StatusShade, STICKER_LAG, tap, Txt } from '@/components/ui';
 import { Sticker } from '@/components/sticker';
@@ -40,6 +41,7 @@ export default function Home() {
   const [newFolderOpen, setNewFolderOpen] = useState(false);
   const [shelfOpen, setShelfOpen] = useState(false);
   const [newBookOpen, setNewBookOpen] = useState(false);
+  const [newRecipeOpen, setNewRecipeOpen] = useState(false);
   const foldersScroll = useRef<ScrollView>(null);
   const folderCount = useStore((s) => s.folders.length);
 
@@ -60,11 +62,12 @@ export default function Home() {
         </View>
       )}
       <StatusShade height={insets.top} />
-      <NavBar tab={tab} onTab={setTab} bottom={insets.bottom} />
+      <NavBar tab={tab} onTab={setTab} bottom={insets.bottom} onNew={() => setNewRecipeOpen(true)} />
       {filterOpen ? <FilterPanel top={insets.top} onClose={() => setFilterOpen(false)} /> : null}
       <AccountSheet visible={accountOpen} onClose={() => setAccountOpen(false)} />
       <ShelfSheet visible={shelfOpen} onClose={() => setShelfOpen(false)} onNewBook={() => setNewBookOpen(true)} onAccount={() => setAccountOpen(true)} />
       <BookSheet visible={newBookOpen} onClose={() => setNewBookOpen(false)} />
+      <NewRecipeSheet visible={newRecipeOpen} onClose={() => setNewRecipeOpen(false)} onAccount={() => setAccountOpen(true)} />
       <FolderSheet
         visible={newFolderOpen}
         onClose={() => setNewFolderOpen(false)}
@@ -491,7 +494,7 @@ function NewFolderTile({ index, onPress }: { index: number; onPress: () => void 
 
 /* ---------------------------------------------------------------- navbar */
 
-function NavBar({ tab, onTab, bottom }: { tab: Tab; onTab: (t: Tab) => void; bottom: number }) {
+function NavBar({ tab, onTab, bottom, onNew }: { tab: Tab; onTab: (t: Tab) => void; bottom: number; onNew: () => void }) {
   // A Commis reads only: no new recipe button.
   const cooks = canCook(useRole());
   return (
@@ -499,7 +502,7 @@ function NavBar({ tab, onTab, bottom }: { tab: Tab; onTab: (t: Tab) => void; bot
       <NavTab label="Accueil" icon="home" on={tab === 'home'} onPress={() => onTab('home')} />
       {cooks ? (
         <View style={styles.plusWrap}>
-          <Brut color={C.pink} radius={20} offset={6} style={styles.plus} onPress={() => router.push('/create')} accessibilityLabel="Nouvelle recette">
+          <Brut color={C.pink} radius={20} offset={6} style={styles.plus} onPress={onNew} accessibilityLabel="Nouvelle recette">
             <Icon name="add" size={38} color={C.onDark} />
           </Brut>
         </View>

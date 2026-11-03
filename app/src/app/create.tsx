@@ -14,6 +14,7 @@ import { useAccount } from '@/lib/account';
 import { canCook } from '@/lib/books';
 import { canCutOut, cutOutDish } from '@/lib/cutout';
 import { CATALOG, ingredientLine, type Kind, parseIngredient, photoOf, type Recipe, type Step } from '@/lib/data';
+import { resetReader, useReader } from '@/lib/reader';
 import { useRole, useStore } from '@/lib/store';
 import { C, F } from '@/lib/theme';
 
@@ -38,10 +39,12 @@ function toSteps(lines: readonly string[], previous: readonly Step[]): Step[] {
     .map((s) => [s, Number(s.match(/(\d+)\s*min/)?.[1] ?? known.get(s) ?? 0)]);
 }
 
-/** Creates a recipe, or edits one when opened with `?id=`. */
+/** Creates a recipe, edits one when opened with `?id=`, or reviews one read from a photo with `?draft=1`. */
 export default function EditorScreen() {
   const insets = useSafeAreaInsets();
-  const params = useLocalSearchParams<{ id?: string }>();
+  const params = useLocalSearchParams<{ id?: string; draft?: string }>();
+  // Read once: the draft seeds the fields, then the person edits them freely.
+  const [draft] = useState(() => (params.draft && !params.id ? useReader.getState().recipe : null));
   const existing = useStore((s) => (params.id ? s.recipes.find((r) => r.id === params.id) : undefined));
   const folders = useStore((s) => s.folders);
   const saveRecipe = useStore((s) => s.saveRecipe);
@@ -60,15 +63,27 @@ export default function EditorScreen() {
   const shown = useCut && cut ? cut : photo;
   const latestPhoto = useRef(photo);
   latestPhoto.current = photo;
-  const [name, setName] = useState(existing?.name ?? '');
-  const [note, setNote] = useState(existing?.note ?? '');
-  const [type, setType] = useState(existing?.type ?? 'Plat');
-  const [picked, setPicked] = useState<Record<Exclude<Kind, 'type'>, string[]>>({ diet: existing?.diets ?? [], tool: existing?.tools ?? [] });
+  const [name, setName] = useState(existing?.name ?? draft?.title ?? '');
+  const [note, setNote] = useState(existing?.note ?? draft?.note ?? '');
+  const [type, setType] = useState(existing?.type ?? draft?.type ?? 'Plat');
+  const [picked, setPicked] = useState<Record<Exclude<Kind, 'type'>, string[]>>({
+    diet: existing?.diets ?? draft?.diets ?? [],
+    tool: existing?.tools ?? draft?.tools ?? [],
+  });
   const [folderIds, setFolderIds] = useState<string[]>(() => folders.filter((f) => existing && f.ids.includes(existing.id)).map((f) => f.id));
-  const [time, setTime] = useState(String(existing?.time ?? 20));
-  const [ings, setIngs] = useState<string[]>(() => (existing?.ingredients.length ? existing.ingredients.map(ingredientLine) : ['']));
-  const [steps, setSteps] = useState<string[]>(() => (existing?.steps.length ? existing.steps.map(([t]) => t) : ['']));
-  const [serves, setServes] = useState(existing?.serves ?? 2);
+  const [time, setTime] = useState(String(existing?.time ?? draft?.time ?? 20));
+  const source = existing ?? draft;
+  const [ings, setIngs] = useState<string[]>(() => (source?.ingredients.length ? source.ingredients.map(ingredientLine) : ['']));
+  const [steps, setSteps] = useState<string[]>(() => (source?.steps.length ? source.steps.map(([t]) => t) : ['']));
+  const [serves, setServes] = useState(existing?.serves ?? draft?.serves ?? 2);
+  /** A field the reader inferred and the person hasn't changed yet: tagged "deviné". */
+  const guess = {
+    type: !!draft?.guessed.type && type === draft.type,
+    diets: !!draft?.guessed.diets && sameSet(picked.diet, draft.diets),
+    tools: !!draft?.guessed.tools && sameSet(picked.tool, draft.tools),
+    time: !!draft?.guessed.time && time === String(draft.time),
+    serves: !!draft?.guessed.serves && serves === draft.serves,
+  };
   const [dragging, setDragging] = useState(false);
   const [error, setError] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -145,9 +160,10 @@ export default function EditorScreen() {
       byName: existing ? existing.byName : account?.name ?? undefined,
       note: note.trim(),
       ingredients: ings.map((l) => l.trim()).filter(Boolean).map(parseIngredient),
-      steps: toSteps(steps, existing?.steps ?? []),
+      steps: toSteps(steps, existing?.steps ?? draft?.steps ?? []),
     };
     saveRecipe(recipe, folderIds);
+    if (draft) resetReader();
     setSaved(true);
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
     setTimeout(() => router.back(), 900);
@@ -199,6 +215,14 @@ export default function EditorScreen() {
       </View>
 
       <Animated.ScrollView ref={scroll} style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 32 }} keyboardShouldPersistTaps="handled" scrollEnabled={!dragging}>
+        {draft ? (
+          <Animated.View entering={FadeIn.duration(300)} style={styles.readBanner}>
+            <Icon name="auto-awesome" color={C.amber} />
+            <Txt size={13} font="semi" style={{ flex: 1, lineHeight: 18 }}>
+              Lue sur ta photo. Ce qui porte l’étiquette <Txt size={13} font="bold">deviné</Txt> est à vérifier.
+            </Txt>
+          </Animated.View>
+        ) : null}
         <BrutBox color={C.teal} radius={22} style={styles.photo}>
           {photo || existing?.sticker ? (
             <>
@@ -281,6 +305,7 @@ export default function EditorScreen() {
               <Brut key={t} color={on ? C.pink : C.tile} radius={14} style={styles.typeBtn} onPress={() => setType(t)}>
                 {on ? <Animated.View entering={FadeIn.duration(120)}><Icon name="check-circle" size={20} color={C.onDark} /></Animated.View> : null}
                 <Display size={15} color={on ? C.onDark : C.ink}>{t}</Display>
+                {on && guess.type ? <Guess style={styles.guessCorner} /> : null}
               </Brut>
             );
           })}
@@ -288,15 +313,18 @@ export default function EditorScreen() {
 
         <Prop icon="eco" label="Régime">
           {CATALOG.diet.map((d) => <Chip key={d} label={d} color={picked.diet.includes(d) ? C.olive : C.tile} onPress={() => toggle('diet', d)} />)}
+          {guess.diets ? <Guess /> : null}
         </Prop>
         <Prop icon="soup-kitchen" label="Ustensiles">
           {CATALOG.tool.map((d) => <Chip key={d} label={d} color={picked.tool.includes(d) ? C.amber : C.tile} onPress={() => toggle('tool', d)} />)}
+          {guess.tools ? <Guess /> : null}
         </Prop>
         <Prop icon="timer" label="Temps">
           <View style={styles.timeBox}>
             <TextInput value={time} onChangeText={(v) => setTime(v.replace(/\D/g, ''))} keyboardType="number-pad" style={styles.timeInput} maxLength={3} />
             <Txt font="semi">min</Txt>
           </View>
+          {guess.time ? <Guess /> : null}
         </Prop>
         <Prop icon="folder" label="Dossier">
           {folders.map((f) => {
@@ -309,6 +337,7 @@ export default function EditorScreen() {
           <View style={styles.ingHead}>
             <Display size={22}>Ingrédients</Display>
             <View style={styles.servesRow}>
+              {guess.serves ? <Guess /> : null}
               <Txt font="semi" size={14} color={C.muted}>pour</Txt>
               <BrutBox radius={12} offset={3} style={styles.stepper}>
                 <Pressable onPress={() => { tap(); setServes((n) => Math.max(1, n - 1)); }} style={styles.stepBtn} accessibilityLabel="Une personne de moins">
@@ -427,6 +456,17 @@ function LineList({ lines, onChange, placeholder, bullet }: LineListProps) {
   ));
 }
 
+const sameSet = (a: readonly string[], b: readonly string[]): boolean => a.length === b.length && a.every((x) => b.includes(x));
+
+/** The amber "deviné" tag on what the photo reader inferred rather than read. */
+function Guess({ style }: { style?: object }) {
+  return (
+    <View style={[styles.guess, style]} accessibilityLabel="Deviné, à vérifier">
+      <Txt font="bold" size={10} style={{ lineHeight: 13 }}>deviné</Txt>
+    </View>
+  );
+}
+
 function Prop({ icon, label, children }: { icon: IconName; label: string; children: ReactNode }) {
   return (
     <View style={styles.prop}>
@@ -452,6 +492,9 @@ const styles = StyleSheet.create({
   stepBtn: { width: 38, height: 36, alignItems: 'center', justifyContent: 'center' },
   // Fixed width so − and + never move when the count goes from 9 to 10.
   stepVal: { width: 72, height: 36, alignItems: 'center', justifyContent: 'center', borderLeftWidth: 2, borderRightWidth: 2, borderColor: C.ink },
+  guess: { alignSelf: 'center', paddingHorizontal: 6, paddingVertical: 1, borderWidth: 2, borderColor: C.ink, borderRadius: 6, backgroundColor: C.amber },
+  guessCorner: { position: 'absolute', right: -6, top: -12 },
+  readBanner: { marginHorizontal: 16, marginTop: 8, flexDirection: 'row', alignItems: 'center', gap: 10, borderWidth: 2, borderStyle: 'dashed', borderColor: C.ink, borderRadius: 14, backgroundColor: 'rgba(224,150,42,0.16)', padding: 10, paddingHorizontal: 12 },
   cutSwitch: { position: 'absolute', left: 12, bottom: 12, flexDirection: 'row', borderWidth: 2, borderColor: C.ink, borderRadius: 10, overflow: 'hidden', backgroundColor: C.tile },
   cutBtn: { height: 30, paddingHorizontal: 12, alignItems: 'center', justifyContent: 'center' },
   cutNote: { marginHorizontal: 16, marginTop: 10, flexDirection: 'row', alignItems: 'center', gap: 10 },
@@ -462,7 +505,7 @@ const styles = StyleSheet.create({
   prop: { marginHorizontal: 16, marginTop: 14, flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
   propKey: { width: 104, height: 28, flexDirection: 'row', alignItems: 'center', gap: 8 },
   timeBox: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 32, paddingHorizontal: 10, borderWidth: 2, borderColor: C.ink, borderRadius: 10, backgroundColor: C.tile },
-  timeInput: { minWidth: 32, fontFamily: F.bold, fontSize: 15, color: C.ink, paddingVertical: 0, textAlign: 'center' },
+  timeInput: { width: 40, fontFamily: F.bold, fontSize: 15, color: C.ink, paddingVertical: 0, textAlign: 'center' },
   section: { marginHorizontal: 16, marginTop: 26 },
   line: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 44, borderBottomWidth: 1, borderColor: 'rgba(42,21,48,0.12)' },
   dot: { width: 12, height: 12, borderWidth: 2, borderColor: C.ink, borderRadius: 3 },

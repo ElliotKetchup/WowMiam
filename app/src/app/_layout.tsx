@@ -7,6 +7,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
+import { ReaderBanner } from '@/components/reader-banner';
 import { UpdateBanner } from '@/components/update-banner';
 import { initCloud } from '@/lib/cloud';
 import { C } from '@/lib/theme';
@@ -43,7 +44,9 @@ export default function RootLayout() {
         <Stack.Screen name="inviter" options={{ animation: 'slide_from_bottom' }} />
         <Stack.Screen name="invite/[code]" options={{ animation: 'fade_from_bottom' }} />
         <Stack.Screen name="corbeille" />
+        <Stack.Screen name="scan" options={{ animation: 'fade', contentStyle: { backgroundColor: C.ink } }} />
       </Stack>
+      <ReaderBanner />
       <UpdateBanner />
     </GestureHandlerRootView>
   );
