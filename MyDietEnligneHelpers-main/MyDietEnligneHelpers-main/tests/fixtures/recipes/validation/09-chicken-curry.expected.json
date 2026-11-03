@@ -1,0 +1,28 @@
+{
+  "title": "Curry de poulet simple",
+  "description": "Un curry crémeux et légèrement épicé, parfait pour les soirs de semaine chargés. Servez-le avec du riz basmati ou des naans.",
+  "preparation_time": 15,
+  "total_time": 50,
+  "people": 4,
+  "difficulty": "EASY",
+  "ingredients": [
+    {"name": "Hauts de cuisse de poulet désossés", "quantity": 675, "unit": "g"},
+    {"name": "Huile végétale", "quantity": 2, "unit": "cs"},
+    {"name": "Oignon", "quantity": 1, "unit": "empty"},
+    {"name": "Gousses d'ail", "quantity": 3, "unit": "empty"},
+    {"name": "Gingembre frais râpé", "quantity": 1, "unit": "cs"},
+    {"name": "Curry en poudre", "quantity": 2, "unit": "cs"},
+    {"name": "Sel", "quantity": 1, "unit": "cc"},
+    {"name": "Lait de coco", "quantity": 420, "unit": "ml"},
+    {"name": "Eau", "quantity": 120, "unit": "ml"},
+    {"name": "Poignée de coriandre fraîche", "quantity": 1, "unit": "empty"}
+  ],
+  "steps": [
+    "Faites chauffer l'huile dans une grande poêle à feu moyen. Ajoutez l'oignon et faites-le cuire 5 minutes jusqu'à ce qu'il soit tendre.",
+    "Ajoutez l'ail et le gingembre et faites cuire 1 minute, jusqu'à ce qu'ils soient parfumés.",
+    "Incorporez le curry en poudre et faites cuire 30 secondes.",
+    "Ajoutez le poulet et le sel, et faites cuire jusqu'à ce que le poulet soit légèrement doré, environ 5 minutes.",
+    "Versez le lait de coco et l'eau. Portez à frémissement, puis couvrez et laissez cuire 20 minutes.",
+    "Parsemez de coriandre ciselée et servez."
+  ]
+}

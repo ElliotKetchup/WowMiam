@@ -1,0 +1,32 @@
+{
+  "title": "Fish pie classique",
+  "description": "Un vrai fish pie est le summum du réconfort : du poisson fondant dans une sauce crémeuse sous une couverture dorée de purée. Préparez-le à l'avance et enfournez-le au moment voulu.",
+  "preparation_time": 0,
+  "total_time": 75,
+  "people": 4,
+  "difficulty": "EASY",
+  "ingredients": [
+    {"name": "Pommes de terre farineuses", "quantity": 1, "unit": "kg"},
+    {"name": "Beurre", "quantity": 50, "unit": "g"},
+    {"name": "Poignée de cheddar râpé", "quantity": 1, "unit": "empty"},
+    {"name": "Filet de cabillaud sans peau", "quantity": 400, "unit": "g"},
+    {"name": "Filet de haddock fumé", "quantity": 200, "unit": "g"},
+    {"name": "Gambas crues décortiquées", "quantity": 150, "unit": "g"},
+    {"name": "Oeufs durs", "quantity": 2, "unit": "empty"},
+    {"name": "Petite botte de persil plat", "quantity": 1, "unit": "empty"},
+    {"name": "Beurre", "quantity": 50, "unit": "g"},
+    {"name": "Farine", "quantity": 50, "unit": "g"},
+    {"name": "Lait entier", "quantity": 600, "unit": "ml"},
+    {"name": "Feuille de laurier", "quantity": 1, "unit": "empty"},
+    {"name": "Moutarde anglaise", "quantity": 1, "unit": "cc"},
+    {"name": "Sel", "quantity": 1, "unit": "empty"},
+    {"name": "Poivre noir du moulin", "quantity": 1, "unit": "empty"}
+  ],
+  "steps": [
+    "Mettez les pommes de terre dans une grande casserole d'eau froide salée, portez à ébullition et faites cuire 15 à 20 minutes jusqu'à ce qu'elles soient tendres. Égouttez-les bien, puis écrasez-les avec le beurre et assaisonnez.",
+    "Préchauffez le four à 200°C (180°C chaleur tournante, th. 6).",
+    "Versez le lait dans une sauteuse, ajoutez la feuille de laurier, le cabillaud et le haddock, puis faites pocher doucement 8 minutes. Retirez le poisson, émiettez-le en gros morceaux et filtrez le lait dans un pichet.",
+    "Faites fondre le beurre de la sauce dans une casserole, ajoutez la farine et faites cuire 1 minute. Incorporez peu à peu le lait chaud en fouettant jusqu'à obtenir une sauce lisse, puis laissez frémir 2 à 3 minutes jusqu'à ce qu'elle épaississe. Ajoutez la moutarde et assaisonnez.",
+    "Disposez le poisson, les gambas, les oeufs et le persil dans un plat à four, nappez de sauce et recouvrez de purée. Parsemez de cheddar et enfournez 30 à 35 minutes jusqu'à ce que le dessus soit doré et bouillonnant."
+  ]
+}

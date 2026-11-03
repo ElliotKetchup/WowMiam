@@ -1,0 +1,205 @@
+{
+  "$defs": {
+    "Difficulty": {
+      "enum": [
+        "EASY",
+        "MEDIUM",
+        "HARD"
+      ],
+      "title": "Difficulty",
+      "type": "string"
+    },
+    "Ingredient": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "quantity": {
+          "exclusiveMinimum": 0,
+          "title": "Quantity",
+          "type": "number"
+        },
+        "unit": {
+          "$ref": "#/$defs/Unit",
+          "default": "empty"
+        }
+      },
+      "required": [
+        "name",
+        "quantity"
+      ],
+      "title": "Ingredient",
+      "type": "object"
+    },
+    "Unit": {
+      "enum": [
+        "g",
+        "kg",
+        "ml",
+        "cl",
+        "l",
+        "cc",
+        "cs",
+        "empty"
+      ],
+      "title": "Unit",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "What the LLM fills: only stated facts, `None` for anything not in the text.",
+  "properties": {
+    "title": {
+      "maxLength": 255,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "description": {
+      "title": "Description",
+      "type": "string"
+    },
+    "people_quote": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "People Quote"
+    },
+    "people": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "People"
+    },
+    "difficulty_quote": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Difficulty Quote"
+    },
+    "difficulty": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Difficulty"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "preparation_time": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Preparation Time"
+    },
+    "cooking_time": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Cooking Time"
+    },
+    "resting_time": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Resting Time"
+    },
+    "total_time": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Total Time"
+    },
+    "estimated_total_time": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Estimated Total Time"
+    },
+    "ingredients": {
+      "items": {
+        "$ref": "#/$defs/Ingredient"
+      },
+      "minItems": 1,
+      "title": "Ingredients",
+      "type": "array"
+    },
+    "steps": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Steps",
+      "type": "array"
+    }
+  },
+  "required": [
+    "title",
+    "description",
+    "people_quote",
+    "people",
+    "difficulty_quote",
+    "difficulty",
+    "preparation_time",
+    "cooking_time",
+    "resting_time",
+    "total_time",
+    "estimated_total_time",
+    "ingredients",
+    "steps"
+  ],
+  "title": "ExtractedRecipe",
+  "type": "object"
+}

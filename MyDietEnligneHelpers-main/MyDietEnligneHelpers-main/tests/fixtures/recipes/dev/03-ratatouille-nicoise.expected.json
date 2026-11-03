@@ -1,0 +1,29 @@
+{
+  "title": "Ratatouille niçoise",
+  "description": "",
+  "preparation_time": 30,
+  "total_time": 105,
+  "people": 2,
+  "difficulty": "EASY",
+  "ingredients": [
+    {"name": "Courgettes", "quantity": 2, "unit": "empty"},
+    {"name": "Aubergine", "quantity": 1, "unit": "empty"},
+    {"name": "Poivrons", "quantity": 2, "unit": "empty"},
+    {"name": "Tomates bien mûres", "quantity": 4, "unit": "empty"},
+    {"name": "Oignons", "quantity": 2, "unit": "empty"},
+    {"name": "Gousses d'ail", "quantity": 3, "unit": "empty"},
+    {"name": "Huile d'olive", "quantity": 4, "unit": "cs"},
+    {"name": "Brin de thym", "quantity": 1, "unit": "empty"},
+    {"name": "Feuille de laurier", "quantity": 1, "unit": "empty"},
+    {"name": "Sel", "quantity": 1, "unit": "empty"},
+    {"name": "Poivre", "quantity": 1, "unit": "empty"}
+  ],
+  "steps": [
+    "Lavez tous les légumes. Coupez les courgettes et l'aubergine en rondelles, les poivrons en lanières et les tomates en quartiers.",
+    "Émincez les oignons et hachez l'ail.",
+    "Dans une grande cocotte, faites chauffer l'huile d'olive et faites revenir les oignons 5 min.",
+    "Ajoutez les poivrons, puis les courgettes et l'aubergine. Laissez cuire 10 min en remuant.",
+    "Ajoutez les tomates, l'ail, le thym et le laurier. Salez, poivrez.",
+    "Couvrez et laissez mijoter 1 heure à feu doux en remuant de temps en temps."
+  ]
+}

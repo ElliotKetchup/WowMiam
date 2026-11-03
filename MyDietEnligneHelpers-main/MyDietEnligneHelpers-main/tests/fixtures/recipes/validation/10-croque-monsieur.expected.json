@@ -1,0 +1,25 @@
+{
+  "title": "Croque-monsieur au four",
+  "description": "",
+  "preparation_time": 0,
+  "total_time": 25,
+  "people": 2,
+  "difficulty": "EASY",
+  "ingredients": [
+    {"name": "Tranches de pain de mie", "quantity": 4, "unit": "empty"},
+    {"name": "Tranches de jambon blanc", "quantity": 2, "unit": "empty"},
+    {"name": "Gruyère râpé", "quantity": 80, "unit": "g"},
+    {"name": "Beurre mou", "quantity": 20, "unit": "g"},
+    {"name": "Crème fraîche", "quantity": 5, "unit": "cl"},
+    {"name": "Pincée de muscade", "quantity": 1, "unit": "empty"},
+    {"name": "Poivre", "quantity": 1, "unit": "empty"}
+  ],
+  "steps": [
+    "Préchauffer le four à 200°C.",
+    "Beurrer les tranches de pain de mie sur une face.",
+    "Mélanger la crème avec la moitié du gruyère, la muscade et du poivre.",
+    "Poser une tranche de jambon sur deux des tranches de pain, côté non beurré, puis refermer avec les deux autres tranches, côté beurré à l'extérieur.",
+    "Napper le dessus avec le mélange à la crème et parsemer du reste de gruyère.",
+    "Enfourner 10 à 15 minutes jusqu'à ce que ce soit bien doré."
+  ]
+}

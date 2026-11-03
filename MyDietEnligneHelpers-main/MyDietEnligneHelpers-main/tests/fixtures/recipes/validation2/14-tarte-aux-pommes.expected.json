@@ -1,0 +1,28 @@
+{
+  "title": "Tarte aux pommes fine et croustillante",
+  "description": "Une tarte aux pommes toute simple, avec une pâte maison bien croustillante. Le dessert du dimanche par excellence !",
+  "preparation_time": 30,
+  "total_time": 75,
+  "people": 8,
+  "difficulty": "EASY",
+  "ingredients": [
+    {"name": "Farine", "quantity": 250, "unit": "g"},
+    {"name": "Beurre mou", "quantity": 125, "unit": "g"},
+    {"name": "Pincée de sel", "quantity": 1, "unit": "empty"},
+    {"name": "Jaune d'oeuf", "quantity": 1, "unit": "empty"},
+    {"name": "Eau froide", "quantity": 5, "unit": "cl"},
+    {"name": "Pommes golden", "quantity": 5, "unit": "empty"},
+    {"name": "Sucre roux", "quantity": 50, "unit": "g"},
+    {"name": "Sachet de sucre vanillé", "quantity": 1, "unit": "empty"},
+    {"name": "Beurre", "quantity": 30, "unit": "g"},
+    {"name": "Cannelle", "quantity": 1, "unit": "cc"}
+  ],
+  "steps": [
+    "Dans un saladier, mélangez la farine et le sel. Ajoutez le beurre coupé en morceaux et sablez la pâte du bout des doigts.",
+    "Ajoutez le jaune d'oeuf et l'eau froide, formez une boule, filmez-la et laissez-la reposer 10 minutes au réfrigérateur.",
+    "Préchauffez le four à 200°C. Étalez la pâte et garnissez-en un moule à tarte beurré. Piquez le fond à la fourchette.",
+    "Épluchez les pommes, retirez le trognon et coupez-les en fines lamelles. Disposez-les en rosace sur la pâte.",
+    "Saupoudrez de sucre roux, de sucre vanillé et de cannelle, puis parsemez de petits morceaux de beurre.",
+    "Enfournez pour 35 minutes jusqu'à ce que les pommes soient bien dorées. Servez tiède."
+  ]
+}

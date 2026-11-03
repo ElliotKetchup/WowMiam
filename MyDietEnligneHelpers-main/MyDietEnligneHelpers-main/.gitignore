@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.eval/
+photos/
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+android/local.properties

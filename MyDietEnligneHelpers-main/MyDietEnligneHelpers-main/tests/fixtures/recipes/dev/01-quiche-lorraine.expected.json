@@ -1,0 +1,27 @@
+{
+  "title": "Quiche lorraine maison",
+  "description": "La vraie quiche lorraine, c'est sans fromage ! Une recette de grand-mère toute simple qui plaît à tout le monde, parfaite avec une salade verte.",
+  "preparation_time": 20,
+  "total_time": 60,
+  "people": 6,
+  "difficulty": "MEDIUM",
+  "ingredients": [
+    {"name": "Pâte brisée", "quantity": 1, "unit": "empty"},
+    {"name": "Lardons fumés", "quantity": 200, "unit": "g"},
+    {"name": "Oeufs", "quantity": 3, "unit": "empty"},
+    {"name": "Crème fraîche épaisse", "quantity": 20, "unit": "cl"},
+    {"name": "Lait entier", "quantity": 20, "unit": "cl"},
+    {"name": "Pincée de noix de muscade", "quantity": 1, "unit": "empty"},
+    {"name": "Sel", "quantity": 1, "unit": "empty"},
+    {"name": "Poivre", "quantity": 1, "unit": "empty"}
+  ],
+  "steps": [
+    "Préchauffez le four à 180°C (th. 6).",
+    "Étalez la pâte dans un moule à tarte et piquez le fond avec une fourchette.",
+    "Faites revenir les lardons à sec dans une poêle pendant 5 minutes, puis égouttez-les sur du papier absorbant.",
+    "Dans un saladier, battez les oeufs avec la crème et le lait. Ajoutez la muscade, salez légèrement et poivrez.",
+    "Répartissez les lardons sur la pâte, puis versez l'appareil par-dessus.",
+    "Enfournez pour 40 minutes, jusqu'à ce que la quiche soit bien dorée.",
+    "Servez chaud ou tiède."
+  ]
+}

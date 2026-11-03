@@ -1,0 +1,29 @@
+{
+  "title": "Chili de boeuf facile",
+  "description": "Ce chili copieux se prépare en une heure environ et est encore meilleur le lendemain.",
+  "preparation_time": 15,
+  "total_time": 75,
+  "people": 6,
+  "difficulty": "EASY",
+  "ingredients": [
+    {"name": "Boeuf haché", "quantity": 450, "unit": "g"},
+    {"name": "Gros oignon", "quantity": 1, "unit": "empty"},
+    {"name": "Gousses d'ail", "quantity": 3, "unit": "empty"},
+    {"name": "Piment en poudre", "quantity": 2, "unit": "cs"},
+    {"name": "Cumin moulu", "quantity": 1, "unit": "cc"},
+    {"name": "Sel", "quantity": 0.5, "unit": "cc"},
+    {"name": "Tomates concassées en conserve", "quantity": 392, "unit": "g"},
+    {"name": "Haricots rouges en conserve", "quantity": 420, "unit": "g"},
+    {"name": "Bouillon de boeuf", "quantity": 240, "unit": "ml"},
+    {"name": "Huile d'olive", "quantity": 1, "unit": "cs"}
+  ],
+  "steps": [
+    "Faites chauffer l'huile d'olive dans une grande casserole à feu moyen-vif.",
+    "Ajoutez l'oignon et faites-le cuire jusqu'à ce qu'il soit tendre, environ 5 minutes. Ajoutez l'ail et laissez cuire 1 minute de plus.",
+    "Ajoutez le boeuf haché et faites-le cuire en l'émiettant jusqu'à ce qu'il soit doré. Retirez l'excès de graisse.",
+    "Incorporez le piment en poudre, le cumin et le sel.",
+    "Ajoutez les tomates, les haricots et le bouillon de boeuf. Portez à ébullition.",
+    "Baissez le feu, couvrez et laissez mijoter 45 minutes à 1 heure en remuant de temps en temps.",
+    "Servez chaud avec de la crème aigre, du fromage ou du riz."
+  ]
+}

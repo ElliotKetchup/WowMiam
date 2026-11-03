@@ -1,0 +1,22 @@
+{
+  "title": "Mousse au chocolat de mamie",
+  "description": "Une mousse aérienne avec seulement quelques ingrédients, le dessert préféré de toute la famille.",
+  "preparation_time": 20,
+  "total_time": 200,
+  "people": 6,
+  "difficulty": "EASY",
+  "ingredients": [
+    {"name": "Chocolat noir à 70%", "quantity": 200, "unit": "g"},
+    {"name": "Oeufs", "quantity": 6, "unit": "empty"},
+    {"name": "Beurre", "quantity": 30, "unit": "g"},
+    {"name": "Sucre", "quantity": 2, "unit": "cs"},
+    {"name": "Pincée de sel", "quantity": 1, "unit": "empty"}
+  ],
+  "steps": [
+    "Faites fondre le chocolat avec le beurre au bain-marie. Laissez tiédir.",
+    "Séparez les blancs des jaunes. Incorporez les jaunes un à un au chocolat fondu.",
+    "Montez les blancs en neige ferme avec le sel. Ajoutez le sucre à la fin et fouettez encore 1 min.",
+    "Incorporez délicatement les blancs au chocolat en 3 fois, à la spatule, sans les casser.",
+    "Répartissez dans des verrines et placez au réfrigérateur au moins 3 h."
+  ]
+}

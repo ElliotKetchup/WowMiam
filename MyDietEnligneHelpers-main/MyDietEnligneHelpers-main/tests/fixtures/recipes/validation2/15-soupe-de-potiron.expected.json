@@ -1,0 +1,24 @@
+{
+  "title": "Soupe de potiron de Mamie Jo",
+  "description": "",
+  "preparation_time": 0,
+  "total_time": 40,
+  "people": 2,
+  "difficulty": "EASY",
+  "ingredients": [
+    {"name": "Potiron", "quantity": 1, "unit": "empty"},
+    {"name": "Pommes de terre", "quantity": 2, "unit": "empty"},
+    {"name": "Oignon", "quantity": 1, "unit": "empty"},
+    {"name": "Cube de bouillon de volaille", "quantity": 1, "unit": "empty"},
+    {"name": "Crème", "quantity": 1, "unit": "empty"},
+    {"name": "Sel", "quantity": 1, "unit": "empty"},
+    {"name": "Poivre", "quantity": 1, "unit": "empty"},
+    {"name": "Muscade", "quantity": 1, "unit": "empty"}
+  ],
+  "steps": [
+    "Coupez le potiron et les pommes de terre en cubes, émincez l'oignon.",
+    "Faites revenir l'oignon dans du beurre.",
+    "Ajoutez les légumes et le cube de bouillon, couvrez d'eau et faites cuire 25 minutes.",
+    "Mixez, ajoutez la crème, salez, poivrez et ajoutez la muscade."
+  ]
+}

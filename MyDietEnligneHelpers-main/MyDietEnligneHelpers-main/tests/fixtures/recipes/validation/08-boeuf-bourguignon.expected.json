@@ -1,0 +1,31 @@
+{
+  "title": "Boeuf bourguignon",
+  "description": "",
+  "preparation_time": 40,
+  "total_time": 190,
+  "people": 2,
+  "difficulty": "EASY",
+  "ingredients": [
+    {"name": "Boeuf à braiser", "quantity": 1.5, "unit": "kg"},
+    {"name": "Lardons", "quantity": 200, "unit": "g"},
+    {"name": "Champignons de Paris", "quantity": 100, "unit": "g"},
+    {"name": "Carottes", "quantity": 2, "unit": "empty"},
+    {"name": "Oignons", "quantity": 2, "unit": "empty"},
+    {"name": "Gousses d'ail", "quantity": 2, "unit": "empty"},
+    {"name": "Vin rouge de Bourgogne", "quantity": 75, "unit": "cl"},
+    {"name": "Bouillon de boeuf", "quantity": 20, "unit": "cl"},
+    {"name": "Farine", "quantity": 2, "unit": "cs"},
+    {"name": "Huile", "quantity": 3, "unit": "cs"},
+    {"name": "Bouquet garni", "quantity": 1, "unit": "empty"},
+    {"name": "Sel", "quantity": 1, "unit": "empty"},
+    {"name": "Poivre", "quantity": 1, "unit": "empty"}
+  ],
+  "steps": [
+    "Coupez la viande en gros cubes. Pelez et émincez les oignons, coupez les carottes en rondelles.",
+    "Dans une cocotte, faites dorer la viande dans l'huile sur toutes les faces, puis réservez-la.",
+    "Faites revenir les lardons, les oignons et les carottes 5 min. Remettez la viande, saupoudrez de farine et mélangez 1 min.",
+    "Versez le vin et le bouillon, ajoutez l'ail écrasé et le bouquet garni. Salez, poivrez.",
+    "Couvrez et laissez mijoter 2 h à feu doux.",
+    "Ajoutez les champignons émincés et poursuivez la cuisson 30 min."
+  ]
+}

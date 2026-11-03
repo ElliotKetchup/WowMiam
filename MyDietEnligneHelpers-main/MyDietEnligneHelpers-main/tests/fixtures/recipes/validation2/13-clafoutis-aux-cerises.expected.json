@@ -1,0 +1,29 @@
+{
+  "title": "Clafoutis aux cerises",
+  "description": "",
+  "preparation_time": 15,
+  "total_time": 85,
+  "people": 6,
+  "difficulty": "EASY",
+  "ingredients": [
+    {"name": "Cerises noires", "quantity": 500, "unit": "g"},
+    {"name": "Oeufs", "quantity": 4, "unit": "empty"},
+    {"name": "Sucre en poudre", "quantity": 100, "unit": "g"},
+    {"name": "Sachet de sucre vanillé", "quantity": 1, "unit": "empty"},
+    {"name": "Farine", "quantity": 80, "unit": "g"},
+    {"name": "Lait entier", "quantity": 40, "unit": "cl"},
+    {"name": "Pincée de sel", "quantity": 1, "unit": "empty"},
+    {"name": "Beurre pour le plat", "quantity": 20, "unit": "g"}
+  ],
+  "steps": [
+    "Lavez et équeutez les cerises sans les dénoyauter.",
+    "Dans le saladier, fouettez les oeufs avec le sucre et le sucre vanillé jusqu'à ce que le mélange blanchisse.",
+    "Ajoutez la farine et le sel en pluie, puis délayez peu à peu avec le lait.",
+    "Laissez reposer la pâte 30 min à température ambiante.",
+    "Préchauffez le four à 180°C (th. 6).",
+    "Beurrez le plat et répartissez les cerises dans le fond.",
+    "Versez la pâte sur les cerises.",
+    "Enfournez pour 40 min, jusqu'à ce que le clafoutis soit doré et gonflé.",
+    "Servez tiède."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Gratin dauphinois",
+  "description": "Fondant et crémeux, le gratin dauphinois est l'accompagnement idéal d'un gigot ou d'un rôti. Voici ma version, sans fromage comme le veut la tradition.",
+  "preparation_time": 25,
+  "total_time": 100,
+  "people": 6,
+  "difficulty": "MEDIUM",
+  "ingredients": [
+    {"name": "Pommes de terre à chair ferme", "quantity": 1.2, "unit": "kg"},
+    {"name": "Crème liquide entière", "quantity": 50, "unit": "cl"},
+    {"name": "Lait", "quantity": 25, "unit": "cl"},
+    {"name": "Gousses d'ail", "quantity": 2, "unit": "empty"},
+    {"name": "Beurre", "quantity": 30, "unit": "g"},
+    {"name": "Pincée de noix de muscade", "quantity": 1, "unit": "empty"},
+    {"name": "Sel", "quantity": 1, "unit": "empty"},
+    {"name": "Poivre", "quantity": 1, "unit": "empty"}
+  ],
+  "steps": [
+    "Préchauffez le four à 160°C.",
+    "Épluchez les pommes de terre et coupez-les en fines rondelles de 3 mm, sans les laver.",
+    "Frottez un plat à gratin avec une gousse d'ail coupée en deux, puis beurrez-le généreusement.",
+    "Dans une casserole, portez à frémissement la crème et le lait avec l'autre gousse d'ail écrasée, la muscade, du sel et du poivre.",
+    "Ajoutez les pommes de terre et laissez cuire 10 minutes à feu doux en remuant délicatement.",
+    "Versez le tout dans le plat et parsemez de noisettes de beurre.",
+    "Enfournez pour 1 heure, jusqu'à ce que le dessus soit bien doré."
+  ]
+}

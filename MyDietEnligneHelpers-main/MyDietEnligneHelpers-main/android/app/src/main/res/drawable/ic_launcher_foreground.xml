@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A leaf, inside the 66dp safe zone of the 108dp adaptive icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M37,73 C33,50 49,34 75,33 C76,58 61,75 37,73 Z" />
+    <path android:strokeColor="#2E7D5B" android:strokeWidth="3" android:strokeLineCap="round"
+        android:pathData="M37,73 L64,45" />
+    <path android:strokeColor="#2E7D5B" android:strokeWidth="2.5" android:strokeLineCap="round"
+        android:pathData="M50,59 L50,48 M57,52 L66,52" />
+</vector>

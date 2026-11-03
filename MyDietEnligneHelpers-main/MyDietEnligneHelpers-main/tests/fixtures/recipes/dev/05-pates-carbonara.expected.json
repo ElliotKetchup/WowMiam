@@ -1,0 +1,26 @@
+{
+  "title": "Pâtes carbonara",
+  "description": "",
+  "preparation_time": 0,
+  "total_time": 20,
+  "people": 2,
+  "difficulty": "EASY",
+  "ingredients": [
+    {"name": "Spaghetti", "quantity": 200, "unit": "g"},
+    {"name": "Lardons", "quantity": 100, "unit": "g"},
+    {"name": "Jaunes d'oeufs", "quantity": 2, "unit": "empty"},
+    {"name": "Parmesan râpé", "quantity": 40, "unit": "g"},
+    {"name": "Crème liquide", "quantity": 10, "unit": "cl"},
+    {"name": "Huile d'olive", "quantity": 1, "unit": "cs"},
+    {"name": "Sel", "quantity": 1, "unit": "empty"},
+    {"name": "Poivre", "quantity": 1, "unit": "empty"}
+  ],
+  "steps": [
+    "Faire cuire les spaghetti dans un grand volume d'eau bouillante salée.",
+    "Pendant ce temps, faire dorer les lardons dans l'huile d'olive.",
+    "Dans un bol, mélanger les jaunes d'oeufs, la crème et le parmesan, et poivrer généreusement.",
+    "Égoutter les pâtes en gardant un peu d'eau de cuisson.",
+    "Remettre les pâtes dans la casserole hors du feu, ajouter les lardons puis la sauce et mélanger vivement en ajoutant un peu d'eau de cuisson si besoin.",
+    "Servir aussitôt avec du parmesan."
+  ]
+}

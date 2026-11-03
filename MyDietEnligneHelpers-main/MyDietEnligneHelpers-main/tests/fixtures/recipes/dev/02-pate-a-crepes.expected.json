@@ -1,0 +1,25 @@
+{
+  "title": "Pâte à crêpes facile",
+  "description": "La recette de crêpes que je fais depuis toujours pour la Chandeleur, légère et sans grumeaux.",
+  "preparation_time": 10,
+  "total_time": 100,
+  "people": 4,
+  "difficulty": "EASY",
+  "ingredients": [
+    {"name": "Farine", "quantity": 250, "unit": "g"},
+    {"name": "Oeufs", "quantity": 4, "unit": "empty"},
+    {"name": "Lait", "quantity": 0.5, "unit": "l"},
+    {"name": "Pincée de sel", "quantity": 1, "unit": "empty"},
+    {"name": "Sucre", "quantity": 2, "unit": "cs"},
+    {"name": "Beurre fondu", "quantity": 50, "unit": "g"},
+    {"name": "Extrait de vanille", "quantity": 1, "unit": "cc"}
+  ],
+  "steps": [
+    "Dans un saladier, versez la farine et le sel et faites un puits.",
+    "Ajoutez les oeufs et mélangez au fouet en incorporant petit à petit la farine.",
+    "Versez le lait progressivement en fouettant pour éviter les grumeaux.",
+    "Ajoutez le sucre, le beurre fondu et la vanille. Mélangez bien.",
+    "Laissez reposer la pâte 1 h à température ambiante.",
+    "Faites cuire les crêpes dans une poêle chaude légèrement beurrée, environ 1 min de chaque côté."
+  ]
+}

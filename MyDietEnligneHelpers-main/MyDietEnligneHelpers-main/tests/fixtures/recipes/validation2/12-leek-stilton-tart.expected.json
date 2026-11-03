@@ -1,0 +1,28 @@
+{
+  "title": "Tarte aux poireaux et au stilton",
+  "description": "",
+  "preparation_time": 30,
+  "total_time": 100,
+  "people": 6,
+  "difficulty": "EASY",
+  "ingredients": [
+    {"name": "Farine", "quantity": 225, "unit": "g"},
+    {"name": "Pincée de sel", "quantity": 1, "unit": "empty"},
+    {"name": "Beurre froid", "quantity": 100, "unit": "g"},
+    {"name": "Eau froide", "quantity": 3, "unit": "cs"},
+    {"name": "Beurre", "quantity": 25, "unit": "g"},
+    {"name": "Poireaux", "quantity": 3, "unit": "empty"},
+    {"name": "Stilton", "quantity": 150, "unit": "g"},
+    {"name": "Oeufs", "quantity": 2, "unit": "empty"},
+    {"name": "Jaune d'oeuf", "quantity": 1, "unit": "empty"},
+    {"name": "Crème fraîche épaisse", "quantity": 300, "unit": "ml"},
+    {"name": "Poivre noir du moulin", "quantity": 1, "unit": "empty"}
+  ],
+  "steps": [
+    "Pour la pâte, tamisez la farine et le sel dans un saladier. Incorporez le beurre du bout des doigts jusqu'à obtenir une texture sableuse, puis ajoutez juste assez d'eau froide pour former une boule de pâte. Filmez et réservez 30 minutes au frais.",
+    "Préchauffez le four à 200°C (th. 6). Étalez la pâte et foncez-en un moule à tarte à fond amovible de 23 cm. Recouvrez de papier sulfurisé et de billes de cuisson, puis faites cuire à blanc 15 minutes. Retirez le papier et les billes, et baissez le four à 180°C (th. 4).",
+    "Faites fondre le beurre dans une poêle et faites cuire doucement les poireaux 8 à 10 minutes jusqu'à ce qu'ils soient tendres. Répartissez-les sur le fond de tarte et parsemez de stilton.",
+    "Battez les oeufs, le jaune d'oeuf et la crème, poivrez et versez dans le fond de tarte. Enfournez 25 minutes jusqu'à ce que l'appareil soit juste pris et doré.",
+    "Laissez tiédir 10 minutes avant de servir."
+  ]
+}
