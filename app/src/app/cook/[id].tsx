@@ -2,8 +2,8 @@ import * as Haptics from 'expo-haptics';
 import { useKeepAwake } from 'expo-keep-awake';
 import { router, useLocalSearchParams } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { type NativeScrollEvent, type NativeSyntheticEvent, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, SlideInRight, SlideOutLeft } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -69,19 +69,20 @@ export default function CookScreen() {
             ) : (
               <>
                 <Display size={18} color={C.pink}>Étape {i + 1}</Display>
-                <Display size={32} style={{ marginTop: 14, lineHeight: 37 }}>{text}</Display>
-                {minutes ? (
-                  <Brut
-                    color={left !== null ? C.pink : C.amber}
-                    radius={14}
-                    style={styles.timer}
-                    onPress={() => setLeft((v) => (v === null ? minutes * 60 : null))}>
-                    <Icon name="timer" color={left !== null ? C.onDark : C.ink} />
-                    <Display size={20} color={left !== null ? C.onDark : C.ink}>
-                      {left === null ? `${minutes}:00` : left === 0 ? 'C’est l’heure !' : `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`}
-                    </Display>
-                  </Brut>
-                ) : null}
+                <StepText text={text}>
+                  {minutes ? (
+                    <Brut
+                      color={left !== null ? C.pink : C.amber}
+                      radius={14}
+                      style={styles.timer}
+                      onPress={() => setLeft((v) => (v === null ? minutes * 60 : null))}>
+                      <Icon name="timer" color={left !== null ? C.onDark : C.ink} />
+                      <Display size={20} color={left !== null ? C.onDark : C.ink}>
+                        {left === null ? `${minutes}:00` : left === 0 ? 'C’est l’heure !' : `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`}
+                      </Display>
+                    </Brut>
+                  ) : null}
+                </StepText>
                 <Sticker recipe={recipe} size={150} rotate={9} style={{ right: -18, bottom: -26 }} delay={STICKER_LAG} />
               </>
             )}
@@ -102,7 +103,57 @@ export default function CookScreen() {
   );
 }
 
+/**
+ * Long steps get a smaller size, then scroll inside the card. The bottom row (timer, "Suite") sits
+ * outside the scroll, left of the sticker, so neither ever covers the text.
+ */
+function StepText({ text, children }: { text: string; children?: ReactNode }) {
+  const scroll = useRef<ScrollView>(null);
+  const [box, setBox] = useState(0);
+  const [content, setContent] = useState(0);
+  const [offset, setOffset] = useState(0);
+  const size = text.length > 320 ? 22 : text.length > 160 ? 26 : 32;
+  const overflows = box > 0 && content > box + 1;
+  const more = overflows && content - box - offset > 8;
+
+  const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => setOffset(e.nativeEvent.contentOffset.y);
+
+  return (
+    <>
+      <ScrollView
+        ref={scroll}
+        style={{ flex: 1 }}
+        onLayout={(e) => setBox(e.nativeEvent.layout.height)}
+        onContentSizeChange={(_, h) => setContent(h)}
+        onScroll={onScroll}
+        scrollEventThrottle={32}
+        contentContainerStyle={{ paddingTop: 14, paddingBottom: 16 }}>
+        <Display size={size} style={{ lineHeight: Math.round(size * 1.16) }}>{text}</Display>
+      </ScrollView>
+      {children || overflows ? (
+        <View style={styles.row}>
+          {children}
+          {overflows ? (
+            <Brut
+              color={more ? C.amber : C.tile}
+              radius={14}
+              style={[styles.moreBtn, !more && { opacity: 0.45 }]}
+              disabled={!more}
+              onPress={() => scroll.current?.scrollTo({ y: offset + box * 0.7, animated: true })}
+              accessibilityLabel="Lire la suite de l’étape">
+              <Txt font="bold" size={15}>Suite</Txt>
+              <Icon name="arrow-downward" size={20} />
+            </Brut>
+          ) : null}
+        </View>
+      ) : null}
+    </>
+  );
+}
+
 const styles = StyleSheet.create({
+  row: { flexDirection: 'row', gap: 10, marginTop: 12, marginRight: 110 },
+  moreBtn: { height: 56, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 6 },
   bar: { height: 64, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 14 },
   sq: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   prog: { flex: 1, flexDirection: 'row', gap: 6 },
@@ -110,7 +161,7 @@ const styles = StyleSheet.create({
   segFill: { flex: 1, backgroundColor: C.amber },
   stage: { flex: 1, marginHorizontal: 16, marginTop: 24, marginBottom: 20 },
   card: { flex: 1, padding: 24, overflow: 'visible' },
-  timer: { alignSelf: 'flex-start', marginTop: 22, height: 56, paddingHorizontal: 18, flexDirection: 'row', alignItems: 'center', gap: 8 },
+  timer: { height: 56, paddingHorizontal: 18, flexDirection: 'row', alignItems: 'center', gap: 8 },
   foot: { paddingHorizontal: 16 },
   next: { height: 64, alignItems: 'center', justifyContent: 'center', borderColor: C.paper },
 });
