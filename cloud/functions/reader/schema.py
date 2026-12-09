@@ -131,8 +131,18 @@ _IMPERIAL: list[tuple[re.Pattern[str], float, Unit]] = [
     (re.compile(r"\b(oz|ounces?)\b", re.I), 28, Unit.G),
     (re.compile(r"\b(lbs?|pounds?)\b", re.I), 450, Unit.G),
 ]
-_AMOUNT = re.compile(r"^\s*(\d+(?:[.,]\d+)?)?\s*(?:(\d+)\s*/\s*(\d+)|([½¼¾⅓⅔]))?")
+# "2 1/4", "3/4", "2.5", "1½": a fraction is tried first, or "3/4" would read as 3.
+_FRACTION = re.compile(r"^\s*(?:(\d+)\s+)?(\d+)\s*/\s*(\d+)")
+_DECIMAL = re.compile(r"^\s*(\d+(?:[.,]\d+)?)?\s*([½¼¾⅓⅔])?")
 _VULGAR = {"½": 0.5, "¼": 0.25, "¾": 0.75, "⅓": 1 / 3, "⅔": 2 / 3}
+
+
+def _amount(written: str) -> float:
+    if fraction := _FRACTION.match(written):
+        whole, num, den = fraction.groups()
+        return (int(whole) if whole else 0) + (int(num) / int(den) if int(den) else 0)
+    whole, vulgar = _DECIMAL.match(written).groups()  # type: ignore[union-attr]
+    return (float(whole.replace(",", ".")) if whole else 0.0) + (_VULGAR[vulgar] if vulgar else 0.0)
 
 
 def _imperial(written: str | None) -> tuple[float, Unit] | None:
@@ -142,12 +152,7 @@ def _imperial(written: str | None) -> tuple[float, Unit] | None:
     for pattern, factor, unit in _IMPERIAL:
         if not pattern.search(written):
             continue
-        whole, num, den, vulgar = _AMOUNT.match(written).groups()  # type: ignore[union-attr]
-        amount = float(whole.replace(",", ".")) if whole else 0.0
-        if num and den and int(den):
-            amount += int(num) / int(den)
-        if vulgar:
-            amount += _VULGAR[vulgar]
+        amount = _amount(written)
         return (round(amount * factor), unit) if amount else None
     return None
 

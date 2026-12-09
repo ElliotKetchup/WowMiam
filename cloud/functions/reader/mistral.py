@@ -18,7 +18,9 @@ from reader.schema import AppRecipe, ExtractedRecipe, to_app
 MISTRAL_API = "https://api.mistral.ai/v1"
 OCR_MODEL = "mistral-ocr-latest"
 # Small loses content and mixes up quantities on real cookbook pages.
-CHAT_MODEL = "mistral-large-latest"
+# Pinned: "-latest" aliases move without notice (mistral-large-latest became the reasoning model
+# mistral-large-4 in late 2026). Re-run tests/live_check.py on real photos before changing it.
+CHAT_MODEL = "mistral-large-2512"
 _IMAGE_REF = re.compile(r"!\[[^\]]*\]\([^)]*\)\n?")
 
 _RULES = files("reader").joinpath("prompt.md").read_text(encoding="utf8")
@@ -27,6 +29,17 @@ SYSTEM_PROMPT = (
     "en JSON structuré. Réponds uniquement avec le JSON demandé, en suivant strictement "
     "ces règles :\n\n" + _RULES
 )
+
+
+def _text_of(content: object) -> str:
+    """The answer's text: a plain string, or (reasoning models) the "text" chunks without the "thinking" ones."""
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        texts = [c["text"] for c in content if isinstance(c, dict) and c.get("type") == "text" and isinstance(c.get("text"), str)]
+        if texts:
+            return "".join(texts)
+    raise ReaderError(f"unexpected Mistral content: {content!r:.300}")
 
 
 class ReaderError(Exception):
@@ -91,9 +104,7 @@ class Mistral:
             content = data["choices"][0]["message"]["content"]
         except (KeyError, IndexError, TypeError) as exc:
             raise ReaderError(f"unexpected Mistral response: {str(data)[:300]}") from exc
-        if not isinstance(content, str):
-            raise ReaderError(f"unexpected Mistral content: {content!r:.300}")
-        return content
+        return _text_of(content)
 
     def _post(self, path: str, body: dict[str, Any]) -> dict[str, Any]:
         try:

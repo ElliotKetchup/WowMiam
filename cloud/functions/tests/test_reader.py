@@ -59,7 +59,7 @@ def test_structure_maps_onto_the_app_recipe() -> None:
     assert recipe.steps == [("Mélangez la farine et le sel.", 0), ("Enfournez 35 min à 200 °C.", 35)]
     assert recipe.guessed.model_dump() == {"type": True, "diets": True, "tools": True, "time": False, "serves": False}
     body = json.loads(route.calls.last.request.content)
-    assert body["model"] == "mistral-large-latest" and body["temperature"] == 0
+    assert body["model"] == "mistral-large-2512" and body["temperature"] == 0
     assert body["response_format"]["json_schema"]["schema"]["title"] == "ExtractedRecipe"
     assert "Pincée de sel" in body["messages"][0]["content"] and "Classification for the app" in body["messages"][0]["content"]
     assert route.calls.last.request.headers["authorization"] == "Bearer key"
@@ -74,6 +74,17 @@ def test_unquoted_servings_and_estimated_time_are_guesses() -> None:
         recipe = mistral.structure(SOURCE)
     assert (recipe.serves, recipe.time) == (2, 40)
     assert recipe.guessed.serves and recipe.guessed.time
+
+
+@respx.mock
+def test_a_reasoning_answer_keeps_the_text_and_drops_the_thinking() -> None:
+    chunks = [
+        {"type": "thinking", "thinking": [{"type": "text", "text": "Let me analyse the recipe…"}]},
+        {"type": "text", "text": json.dumps(TARTE)},
+    ]
+    respx.post(CHAT).mock(return_value=httpx.Response(200, json={"choices": [{"message": {"content": chunks}}]}))
+    with Mistral("key") as mistral:
+        assert mistral.structure(SOURCE).title == "Tarte aux pommes"
 
 
 @respx.mock
@@ -135,6 +146,8 @@ def test_imperial_measures_are_converted_from_what_is_written() -> None:
         {"name": "Lait", "quantity": 1, "unit": "ml", "written": "½ cup"},
         {"name": "Sel", "quantity": 1, "unit": "cc", "written": "1 teaspoon"},
         {"name": "Lait", "quantity": 1, "unit": "cs", "written": "1 cas"},
+        {"name": "Sucre roux", "quantity": 3, "unit": "ml", "written": "3/4 cup"},
+        {"name": "Crème", "quantity": 1.5, "unit": "ml", "written": "1.5 cups"},
     ]}
     assert [(q, u) for q, u, _ in to_app(ExtractedRecipe.model_validate(bread), SOURCE).ingredients] == [
-        (540, "ml"), (240, "ml"), (112, "g"), (120, "ml"), (1, "c. à c."), (1, "c. à s.")]
+        (540, "ml"), (240, "ml"), (112, "g"), (120, "ml"), (1, "c. à c."), (1, "c. à s."), (180, "ml"), (360, "ml")]
