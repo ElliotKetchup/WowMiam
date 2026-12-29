@@ -1,7 +1,7 @@
 """Mistral calls: photo pages → text (OCR), then text → `AppRecipe` (chat with a JSON schema).
 
 Same two steps as MyDietEnligneHelpers (`mdel.ocr`, `mdel.extract`): OCR with
-`mistral-ocr-latest`, structuring with `mistral-large-latest` at temperature 0, one retry that
+`mistral-ocr-latest`, structuring with `mistral-large-2512` (pinned) at temperature 0, one retry that
 shows the model its validation error.
 """
 

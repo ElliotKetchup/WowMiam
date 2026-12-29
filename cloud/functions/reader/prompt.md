@@ -143,7 +143,9 @@ them from the dish itself. The app shows them as guesses to check.
     from them, or gelatine. Chicken, beef, pork, lamb, tuna, anchovies… → not
     `Végé`.
   - `Vegan`: `Végé`, and also no egg, milk, butter, cream, cheese, yoghurt or
-    honey. Flour, pasta, bread and most pastry contain
-  gluten; butter, cream, milk and cheese contain lactose.
+    honey.
+  - `Sans gluten`: no wheat, rye, barley or spelt in any form. Flour, pasta,
+    bread, breadcrumbs, biscuits and most pastry contain gluten.
+  - `Sans lactose`: no milk, butter, cream, cheese or yoghurt.
 - `tools`: the kitchen tools the steps need, among `Four`, `Plaque`, `Poêle`,
   `Casserole`, `Saladier` only (`Plaque` = hob / stovetop); `[]` when none.
