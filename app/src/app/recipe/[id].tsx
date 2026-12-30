@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { type ReactNode, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -21,6 +21,8 @@ function heroTitleSize(name: string): number {
   const base = name.length > 22 ? 28 : 34;
   return Math.max(20, Math.min(base, Math.floor(190 / (longest * 0.62))));
 }
+
+const hostOf = (url: string): string => url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
 
 export default function RecipeScreen() {
   const { id, color } = useLocalSearchParams<{ id: string; color?: Swatch }>();
@@ -90,6 +92,13 @@ export default function RecipeScreen() {
           <Animated.View entering={FadeInDown.delay(120).duration(260)}>
             <Txt size={16} style={{ marginHorizontal: 16, marginTop: 14, lineHeight: 23 }}>{recipe.note}</Txt>
           </Animated.View>
+        ) : null}
+
+        {recipe.sourceUrl ? (
+          <Pressable onPress={() => Linking.openURL(recipe.sourceUrl ?? '').catch(() => undefined)} hitSlop={8} style={styles.source} accessibilityRole="link">
+            <Icon name="link" size={18} color={C.muted} />
+            <Txt size={14} font="semi" color={C.muted} numberOfLines={1} style={{ flexShrink: 1 }}>{hostOf(recipe.sourceUrl)}</Txt>
+          </Pressable>
         ) : null}
 
         <Animated.View entering={FadeInDown.delay(160).duration(260)} style={styles.block}>
@@ -218,6 +227,7 @@ function useCopyToMyBook(recipe: Recipe | undefined): { button: ReactNode; sheet
 }
 
 const styles = StyleSheet.create({
+  source: { flexDirection: 'row', alignItems: 'center', gap: 6, marginHorizontal: 16, marginTop: 12 },
   target: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12 },
   bar: { height: 56, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   edit: { height: 44, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', gap: 6 },

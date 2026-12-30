@@ -43,6 +43,8 @@ export interface Recipe {
   /** Who added it to a shared book (absent on seeds and on recipes added before books existed). */
   byUid?: string;
   byName?: string;
+  /** The page it comes from, for a recipe received from Saver. */
+  sourceUrl?: string;
   note: string;
   ingredients: Ingredient[];
   steps: Step[];

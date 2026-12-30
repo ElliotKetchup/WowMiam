@@ -1,6 +1,7 @@
 /** The web build (used for previews) has no Firebase native modules: the account stays signed out, one local book. */
 import type { Invite, Member, Role } from './books';
 import type { Recipe } from './data';
+import type { SaverLink } from './saver';
 import type { Swatch } from './theme';
 
 const NEEDS_APP = 'Disponible dans l’app Android, connecté avec Google.';
@@ -76,6 +77,19 @@ export async function acceptInvite(_invite: Invite, _bring: readonly Recipe[]): 
 }
 
 export async function copyRecipeToBook(_recipe: Recipe, _bookId: string): Promise<void> {
+  throw new Error(NEEDS_APP);
+}
+
+export function watchSaver(_uid: string, onChange: (link: SaverLink | null) => void): () => void {
+  onChange(null);
+  return () => undefined;
+}
+
+export async function linkSaver(_uid: string, _secret: string): Promise<void> {
+  throw new Error(NEEDS_APP);
+}
+
+export async function unlinkSaver(_uid: string): Promise<void> {
   throw new Error(NEEDS_APP);
 }
 

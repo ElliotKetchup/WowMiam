@@ -1,4 +1,6 @@
-"""Cloud Function `recipe`: reads a photo of a recipe for the app, keeping the Mistral key server-side.
+"""Two Cloud Functions: `recipe` for the app, `saver` for Saver's webhooks (at the end).
+
+`recipe` reads a photo of a recipe for the app, keeping the Mistral key server-side.
 
 Two steps, so the app's animation can follow the real progress:
   POST {"step": "ocr", "pages": [<JPEG base64>, ...]}  → {"text": "..."}
@@ -9,15 +11,20 @@ counts towards a daily per-person limit, so the key can't be used as a free Mist
 
 import json
 import os
+import re
+import time
 from datetime import UTC, datetime
 from typing import Any
 
-from firebase_admin import auth, credentials, firestore, initialize_app
+from firebase_admin import auth, credentials, firestore, initialize_app, storage
 from firebase_functions import https_fn, options
 from flask import Request, Response
 from google.cloud.firestore import Transaction
+from pydantic import ValidationError
 
 from reader.mistral import Mistral, NoRecipeError, ReaderError
+from saver.library import NoBookError, add_recipe, connection_ref
+from saver.message import Message, is_signed, recipe_of
 
 
 
@@ -39,6 +46,7 @@ DAILY_LIMIT = 60
 MAX_PAGES = 4
 MAX_PAGE_CHARS = 6_000_000  # base64 of a ~4.5 MB JPEG; the app sends ~1600 px pages of ~300 KB
 MAX_TEXT_CHARS = 40_000
+PHOTO_BUCKET = "wowmiam-2fa59.firebasestorage.app"
 
 
 def _reply(status: int, payload: dict[str, Any]) -> Response:
@@ -114,3 +122,39 @@ def recipe(req: Request) -> Response:
     with Mistral(os.environ["MISTRAL_API_KEY"]) as mistral:
         status, payload = handle(req.get_json(silent=True), mistral)
     return _reply(status, payload)
+
+
+_UID = re.compile(r"[A-Za-z0-9]{1,128}")
+
+
+@https_fn.on_request(region="us-central1", memory=options.MemoryOption.MB_512, timeout_sec=30, max_instances=3)
+def saver(req: Request) -> Response:
+    """POST /saver/<uid>, called by Saver when that person saves something: a recipe goes in their book.
+
+    The uid only says whose message it is; the signature, made with the secret they copied from Saver
+    into users/{uid}/connections/saver, is what lets it in. Saver retries a 5xx, not a 4xx."""
+    if req.method != "POST":
+        return _reply(405, {"error": "method", "message": "POST only"})
+    uid = req.path.strip("/").rsplit("/", 1)[-1]
+    if not _UID.fullmatch(uid):
+        return _reply(404, {"error": "unknown", "message": "no such address"})
+    db = firestore.client()
+    connection = connection_ref(db, uid)
+    secret = (connection.get().to_dict() or {}).get("secret")
+    body = req.get_data()
+    if not isinstance(secret, str) or not is_signed({k.lower(): v for k, v in req.headers.items()}, body, secret, time.time()):
+        return _reply(401, {"error": "signature", "message": "unknown sender"})
+    connection.update({"lastMessageAt": int(time.time() * 1000)})
+    try:
+        message = Message.model_validate_json(body)
+        found = recipe_of(message.save)
+    except ValidationError as exc:
+        print(f"saver: unreadable message, {exc.error_count()} errors")
+        return _reply(400, {"error": "bad-request", "message": "unexpected message"})
+    if found is None:
+        return _reply(200, {"added": False})
+    try:
+        added = add_recipe(db, storage.bucket(PHOTO_BUCKET), uid, message.save, found)
+    except NoBookError:
+        return _reply(409, {"error": "no-book", "message": "open the app signed in first"})
+    return _reply(200, {"added": added})
