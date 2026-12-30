@@ -4,3 +4,4 @@ export const onAuthStateChanged = (_a: unknown, cb: (u: User | null) => void) =>
 export const signOut = async () => undefined;
 export const signInWithCredential = async () => undefined;
 export const GoogleAuthProvider = { credential: () => ({}) };
+export const getIdToken = async (): Promise<string> => 'test-token';
