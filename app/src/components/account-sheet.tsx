@@ -1,6 +1,7 @@
 /** Sign in with Google to back up and sync recipes; or see who is signed in and sign out. */
 import Constants from 'expo-constants';
 import { Image } from 'expo-image';
+import { router } from 'expo-router';
 import * as Updates from 'expo-updates';
 import { useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
@@ -50,6 +51,20 @@ export function AccountSheet({ visible, onClose }: { visible: boolean; onClose: 
       </View>
       {status === 'error' && error ? <Txt size={13} color={C.muted}>{error}</Txt> : null}
       {problem ? <Txt size={13} font="semi" color={C.coral} style={{ marginTop: 6 }}>{problem}</Txt> : null}
+
+      {account ? (
+        <Brut
+          radius={14}
+          style={[styles.cta, styles.link]}
+          onPress={() => {
+            onClose();
+            setTimeout(() => router.push('/saver'), 180);
+          }}>
+          <Icon name="link" size={20} />
+          <Txt font="bold" style={{ flex: 1 }}>Recevoir mes recettes de Saver</Txt>
+          <Icon name="chevron-right" size={20} />
+        </Brut>
+      ) : null}
 
       {account ? (
         <Brut radius={14} style={styles.cta} onPress={() => run(signOutOfCloud)} disabled={busy}>
@@ -135,6 +150,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   status: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 18 },
   cta: { marginTop: 22, height: 54, alignItems: 'center', justifyContent: 'center' },
+  link: { flexDirection: 'row', gap: 10, paddingHorizontal: 16 },
   g: { width: 26, height: 26, borderRadius: 13, backgroundColor: C.tile, alignItems: 'center', justifyContent: 'center' },
   avatar: { borderWidth: 2, borderColor: C.ink, backgroundColor: C.amber, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   cloud: { width: 40, height: 40, borderRadius: 12, borderWidth: 2, borderColor: C.ink, backgroundColor: C.tile, alignItems: 'center', justifyContent: 'center', boxShadow: hardShadow(2) },

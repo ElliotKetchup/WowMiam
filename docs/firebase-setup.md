@@ -84,3 +84,23 @@ Redeploy after any change in `cloud/functions`. Until the function is deployed, 
 
 Checks: `venv/bin/pip install -r requirements-dev.txt && venv/bin/pytest && venv/bin/mypy .`
 (`tests/live_check.py` calls the real Mistral API).
+
+## 6. Recipes from Saver (webhook → recipe)
+
+The `saver` Cloud Function receives the webhooks of [Saver](https://web.saverapp.net): a recipe saved
+there lands in the person's personal book, in the folder « Vu en ligne ». It deploys with the other
+one (step 5), and needs no key and no change to the rules.
+
+To link an account: in the app, account sheet → « Recevoir mes recettes de Saver », which gives the
+address to paste in a new Saver webhook (type: recipe; events: added and edited), then takes the
+secret Saver shows. Saver's "send a test" button then turns the screen to « Saver est connecté ».
+
+- The secret is in `users/{uid}/connections/saver`, which only that person can read.
+- Each recipe is received once (`connections/saver/received`): edited, moved or deleted in the app,
+  it is never put back.
+
+Its tests need the Firestore emulator, and are skipped without it. From `cloud/tests`:
+
+```sh
+npx firebase emulators:exec --only firestore --project wowmiam-test 'cd ../functions && venv/bin/pytest'
+```

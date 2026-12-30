@@ -161,7 +161,7 @@ def _measure(i: Ingredient) -> tuple[float, Unit]:
     return _imperial(i.written) or (i.quantity, i.unit)
 
 
-def _label(name: str, unit: Unit) -> str:
+def ingredient_label(name: str, unit: Unit) -> str:
     """The app lists ingredients in lower case ("200 g farine"), acronyms aside, without a repeated spoon."""
     if unit in (Unit.TEASPOON, Unit.TABLESPOON):
         name = _SPOON.sub("", name).strip() or name
@@ -172,7 +172,7 @@ def _label(name: str, unit: Unit) -> str:
 
 def _ingredient(i: Ingredient) -> tuple[int | float | None, str, str]:
     quantity, unit = _measure(i)
-    return (_number(quantity) if i.stated else None, APP_UNIT[unit], _label(i.name, unit))
+    return (_number(quantity) if i.stated else None, APP_UNIT[unit], ingredient_label(i.name, unit))
 
 
 def _quoted(quote: str | None, source: str) -> bool:

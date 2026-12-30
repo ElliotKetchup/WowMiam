@@ -158,6 +158,7 @@ export default function EditorScreen() {
       // Credit goes to whoever first put it in the book.
       byUid: existing ? existing.byUid : account?.uid,
       byName: existing ? existing.byName : account?.name ?? undefined,
+      sourceUrl: existing?.sourceUrl,
       note: note.trim(),
       ingredients: ings.map((l) => l.trim()).filter(Boolean).map(parseIngredient),
       steps: toSteps(steps, existing?.steps ?? draft?.steps ?? []),

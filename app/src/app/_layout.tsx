@@ -44,6 +44,7 @@ export default function RootLayout() {
         <Stack.Screen name="inviter" options={{ animation: 'slide_from_bottom' }} />
         <Stack.Screen name="invite/[code]" options={{ animation: 'fade_from_bottom' }} />
         <Stack.Screen name="corbeille" />
+        <Stack.Screen name="saver" />
         <Stack.Screen name="scan" options={{ animation: 'fade', contentStyle: { backgroundColor: C.ink } }} />
       </Stack>
       <ReaderBanner />

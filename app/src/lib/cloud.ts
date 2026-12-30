@@ -53,6 +53,7 @@ import {
   trashExpired,
 } from './books';
 import { type Folder, type Recipe, SEED_FOLDERS, SEED_RECIPE_IDS } from './data';
+import type { SaverLink } from './saver';
 import { contentOf, currentBook, live, useStore } from './store';
 import type { Swatch } from './theme';
 
@@ -756,6 +757,26 @@ export async function signInWithGoogle(): Promise<SignInOutcome> {
     throw e;
   }
 }
+
+/* ------------------------------------------------------------------ Saver */
+
+/** Holds the webhook secret; the `saver` Cloud Function reads it and writes `lastMessageAt`. */
+const saverDoc = (uid: string) => doc(db(), 'users', uid, 'connections', 'saver');
+
+export function watchSaver(uid: string, onChange: (link: SaverLink | null) => void): () => void {
+  return onSnapshot(
+    saverDoc(uid),
+    (snap) => {
+      const data = snap.data();
+      onChange(data ? { lastMessageAt: data.lastMessageAt } : null);
+    },
+    quietly,
+  );
+}
+
+export const linkSaver = (uid: string, secret: string): Promise<void> => setDoc(saverDoc(uid), { secret });
+
+export const unlinkSaver = (uid: string): Promise<void> => deleteDoc(saverDoc(uid));
 
 /** A fresh Firebase ID token for calling our own Cloud Functions; null when signed out. */
 export async function idToken(): Promise<string | null> {
